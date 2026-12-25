@@ -1,0 +1,6 @@
+namespace: tailnet-policy
+resources:
+  - namespace.yaml
+  - ../crd
+  - ../rbac
+  - ../manager

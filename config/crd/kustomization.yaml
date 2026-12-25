@@ -1,0 +1,3 @@
+resources:
+  - bases/tailnetpolicy.dev_policyfragments.yaml
+  - bases/tailnetpolicy.dev_tailnetpolicies.yaml

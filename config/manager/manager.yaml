@@ -1,0 +1,66 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: tailnet-policy-operator
+  labels:
+    app.kubernetes.io/name: tailnet-policy-operator
+spec:
+  # One replica: the operator is the single writer of the tailnet policy.
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: tailnet-policy-operator
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: tailnet-policy-operator
+    spec:
+      serviceAccountName: tailnet-policy-operator
+      terminationGracePeriodSeconds: 10
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: manager
+          image: controller:latest
+          args:
+            - --leader-elect
+            - --metrics-bind-address=:8080
+            - --health-probe-bind-address=:8081
+          ports:
+            - name: metrics
+              containerPort: 8080
+          livenessProbe:
+            httpGet: {path: /healthz, port: 8081}
+            initialDelaySeconds: 15
+            periodSeconds: 20
+          readinessProbe:
+            httpGet: {path: /readyz, port: 8081}
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          resources:
+            requests: {cpu: 10m, memory: 64Mi}
+            limits: {cpu: 500m, memory: 256Mi}
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            runAsNonRoot: true
+            capabilities:
+              drop: ["ALL"]
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: tailnet-policy-operator-metrics
+  labels:
+    app.kubernetes.io/name: tailnet-policy-operator
+spec:
+  selector:
+    app.kubernetes.io/name: tailnet-policy-operator
+  ports:
+    - name: metrics
+      port: 8080
+      targetPort: metrics

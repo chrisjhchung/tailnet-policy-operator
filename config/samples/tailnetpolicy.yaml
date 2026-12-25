@@ -1,0 +1,15 @@
+apiVersion: tailnetpolicy.dev/v1alpha1
+kind: TailnetPolicy
+metadata:
+  name: example
+spec:
+  tailnet: tailnet.example
+  credentialsSecretRef:
+    name: tailscale-oauth
+    namespace: tailnet-policy
+  manage: [groups, tagOwners, acls, tests]
+  mode: Observe # DryRun, then Enforce once the diff looks right
+  drift: Report
+  safety:
+    requireTests: true
+    maxRemovals: 5

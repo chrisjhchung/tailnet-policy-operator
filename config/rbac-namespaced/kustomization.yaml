@@ -1,0 +1,12 @@
+# Variant of config/default that reads the credentials Secret through a
+# namespaced Role instead of a cluster-wide "get secrets" rule.
+# The Secret must live in the tailnet-policy namespace.
+namespace: tailnet-policy
+resources:
+  - ../default
+  - secret_reader.yaml
+patches:
+  - target: {kind: ClusterRole, name: tailnet-policy-operator}
+    patch: |-
+      - op: remove
+        path: /rules/1
