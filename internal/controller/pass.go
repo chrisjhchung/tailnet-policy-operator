@@ -144,6 +144,16 @@ func (p *pass) rejected(message string) {
 
 func (p *pass) enforce(ctx context.Context) (ctrl.Result, error) {
 	tp := p.tp
+	if tp.Status.FragmentCount == 0 {
+		// Never adopt or write on an empty selection: a later first batch of
+		// fragments must still pass the first-write approval gate.
+		msg := "no PolicyFragments selected; nothing is adopted or written"
+		if setBlocked(tp, true, reasonNoFragments, msg) {
+			p.r.event(tp, "Warning", reasonNoFragments, msg)
+		}
+		setReady(tp, false, reasonNoFragments, msg)
+		return p.again(), nil
+	}
 	if p.inSync {
 		p.adopt()
 		setBlocked(tp, false, reasonUnblocked, "")

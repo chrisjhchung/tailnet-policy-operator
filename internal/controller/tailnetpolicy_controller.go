@@ -53,6 +53,7 @@ const (
 	reasonValidationFailed  = "ValidationFailed"
 	reasonValidated         = "Validated"
 	reasonNotChecked        = "NotChecked"
+	reasonNoFragments       = "NoFragments"
 	reasonUnblocked         = "NoGateTripped"
 )
 

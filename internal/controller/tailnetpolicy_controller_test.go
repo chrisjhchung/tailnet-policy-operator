@@ -323,3 +323,18 @@ func TestFragmentVerdicts(t *testing.T) {
 			m != nil && m.Status == metav1.ConditionFalse && m.Reason == v1alpha1.ReasonNotManaged
 	})
 }
+
+func TestNoFragmentsNeverAdoptsAndKeepsFirstWriteGate(t *testing.T) {
+	h := setup(t, "nofrags", `{"groups":{}}`, nil)
+	h.start()
+	h.waitCond(v1alpha1.ConditionBlocked, metav1.ConditionTrue, reasonNoFragments)
+	settle()
+	if st := h.policy().Status; st.LastAppliedHash != "" || h.sets() != 0 {
+		t.Fatalf("adopted or wrote with no fragments: %+v", st)
+	}
+	h.fragment("a", groups("group:a", "a@example.com"))
+	h.waitCond(v1alpha1.ConditionBlocked, metav1.ConditionTrue, reasonApproval)
+	if h.sets() != 0 {
+		t.Fatal("first batch of fragments skipped the approval gate")
+	}
+}
