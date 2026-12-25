@@ -56,7 +56,6 @@ Drift: if the managed blocks on the tailnet no longer match what the operator la
 - List entries (acls, grants, ...) are concatenated, de-duplicated by canonical JSON, and passed through as opaque JSON, so new Tailscale capabilities work without an operator release.
 - Comparison is semantic: key order, entry order and comments never count as drift.
 - Fragments are selected by `spec.fragmentSelector` (labels) and `spec.namespaceSelector` (namespace labels); default is every fragment.
-- Without a fragment informer sync, or when listing fails, the operator holds and writes nothing.
 
 Status shows conditions `Ready`, `Synced`, `Drifted`, `Blocked`, `Valid`, plus `pending` (hash, counts, diff), `lastApplied*`, `liveETag`.
 
@@ -72,8 +71,8 @@ The operator needs `get` on Secrets. The default `ClusterRole` grants it cluster
 
 ```sh
 go build -o bin/tpctl ./cmd/tpctl
-bin/tpctl compose --fragments ./fragments --manage groups,acls,tests --live live.hujson
-bin/tpctl diff live.hujson composed.hujson   # exit 1 when different
+bin/tpctl compose --fragments ./fragments --manage groups,acls,tests --live live.hujson > composed.hujson
+bin/tpctl diff --live live.hujson --desired composed.hujson --manage groups,acls,tests
 ```
 
 `tpctl` cannot apply `namespaceSelector` (it has no namespace labels).
