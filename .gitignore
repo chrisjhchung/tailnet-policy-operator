@@ -1,0 +1,12 @@
+bin/
+dist/
+cover.out
+*.env
+.env*
+kubeconfig
+*.kubeconfig
+*.pem
+*.key
+.idea/
+.vscode/
+.DS_Store
