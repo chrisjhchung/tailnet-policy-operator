@@ -9,4 +9,4 @@ roleRef:
 subjects:
   - kind: ServiceAccount
     name: tailnet-policy-operator
-    namespace: system
+    namespace: tailnet-policy
