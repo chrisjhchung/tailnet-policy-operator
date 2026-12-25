@@ -8,5 +8,8 @@ RUN CGO_ENABLED=0 GOOS=$TARGETOS GOARCH=$TARGETARCH go build -trimpath -ldflags=
 
 FROM gcr.io/distroless/static:nonroot
 COPY --from=build /out/manager /manager
+LABEL org.opencontainers.image.source="https://github.com/chrisjhchung/tailnet-policy-operator" \
+      org.opencontainers.image.licenses="Apache-2.0" \
+      org.opencontainers.image.description="Kubernetes operator that reconciles a Tailscale tailnet policy file from PolicyFragment objects"
 USER 65532:65532
 ENTRYPOINT ["/manager"]
