@@ -1,0 +1,45 @@
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: tailnet-policy-operator
+rules:
+- apiGroups:
+  - ""
+  resources:
+  - namespaces
+  verbs:
+  - get
+  - list
+  - watch
+- apiGroups:
+  - ""
+  resources:
+  - secrets
+  verbs:
+  - get
+- apiGroups:
+  - events.k8s.io
+  resources:
+  - events
+  verbs:
+  - create
+  - patch
+- apiGroups:
+  - tailnetpolicy.dev
+  resources:
+  - policyfragments
+  - tailnetpolicies
+  verbs:
+  - get
+  - list
+  - watch
+- apiGroups:
+  - tailnetpolicy.dev
+  resources:
+  - policyfragments/status
+  - tailnetpolicies/status
+  verbs:
+  - get
+  - patch
+  - update
