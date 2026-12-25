@@ -14,7 +14,7 @@ Tailscale's policy file is a single document and the API only offers full replac
 
 ```sh
 # 1. Install CRDs, RBAC and the operator (namespace tailnet-policy)
-kubectl apply -f https://github.com/chrisjhchung/tailnet-policy-operator/releases/download/v0.1.1/install.yaml
+kubectl apply -f https://github.com/chrisjhchung/tailnet-policy-operator/releases/download/v0.1.2/install.yaml
 
 # 2. Credentials: an OAuth client with scopes policy_file, devices:posture_attributes, devices:core:read
 kubectl -n tailnet-policy create secret generic tailscale-oauth \
@@ -90,7 +90,7 @@ bin/tpctl diff --live live.hujson --desired composed.hujson --manage groups,acls
 
 ```sh
 make test          # manifests, generate, envtest suite (downloads envtest binaries)
-make build-installer IMG=ghcr.io/chrisjhchung/tailnet-policy-operator:v0.1.1   # dist/install.yaml
+make build-installer IMG=ghcr.io/chrisjhchung/tailnet-policy-operator:v0.1.2   # dist/install.yaml
 ```
 
 Tests never call the real Tailscale API. See [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md) and [docs/](docs).
